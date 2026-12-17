@@ -5,7 +5,6 @@
     BookOpen,
     CalendarDays,
     ClipboardEdit,
-    Home,
     LogOut,
     ShieldCheck,
     UserCheck,
@@ -69,7 +68,7 @@
         <div class="flex items-center gap-2">
           <span class="text-sm font-semibold tracking-tight text-zinc-100">MeetingCheck</span>
           <span class="rounded-md border border-white/[0.08] bg-zinc-900 px-1.5 py-0.5 text-[10px] font-medium text-zinc-400">
-            President
+            head Cs NIS
           </span>
         </div>
       </a>
@@ -138,15 +137,6 @@
         {/each}
 
         <div class="mx-1.5 h-4 w-px bg-white/[0.08]"></div>
-
-        <a
-          href="/"
-          title="หน้าแรก"
-          class="inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-medium text-zinc-400 transition-colors hover:bg-zinc-900 hover:text-zinc-200"
-        >
-          <Home class="h-3.5 w-3.5" />
-          <span class="hidden sm:inline">หน้าแรก</span>
-        </a>
 
         <button
           type="button"
