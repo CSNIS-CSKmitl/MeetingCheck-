@@ -181,10 +181,10 @@
   <div class="space-y-6">
     <div class="flex flex-col gap-4 print:hidden sm:flex-row sm:items-center sm:justify-between">
       <div>
-        <h1 class="text-2xl font-bold text-slate-900">บันทึกการประชุมย้อนหลัง</h1>
-        <p class="text-sm text-slate-500">
+        <h1 class="text-xl font-semibold tracking-tight text-zinc-100 sm:text-2xl">บันทึกการประชุมย้อนหลัง</h1>
+        <p class="mt-0.5 text-xs text-zinc-400">
           {role === "president"
-            ? "ค้นหา เปิดอ่าน แก้ไขบันทึกมติที่ประชุมย้อนหลัง และสั่งพิมพ์รายงานการประชุมได้ทันที"
+            ? "ค้นหา เปิดอ่าน แก้ไขบันทึกมติที่ประชุมย้อนหลัง และสั่งพิมพ์รายงานการประชุม"
             : "เลือกวันที่หรือค้นหาหัวข้อประชุม เพื่ออ่านสรุปเนื้อหา มติที่ประชุม และงานที่ได้รับมอบหมาย"}
         </p>
       </div>
@@ -193,29 +193,29 @@
         <button
           type="button"
           onclick={() => window.print()}
-          class="inline-flex items-center gap-1.5 self-start rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-xs font-semibold text-slate-700 shadow-xs transition hover:bg-slate-50 sm:self-auto"
+          class="inline-flex items-center gap-1.5 self-start rounded-lg border border-white/10 bg-zinc-900 px-3.5 py-2 text-xs font-medium text-zinc-200 transition hover:bg-zinc-800 sm:self-auto"
         >
-          <Printer class="h-4 w-4 text-indigo-600" />
-          พิมพ์ / บันทึก PDF
+          <Printer class="h-3.5 w-3.5 text-zinc-400" />
+          พิมพ์ / PDF
         </button>
       {/if}
     </div>
 
-    <div class="grid gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm print:hidden sm:grid-cols-12">
+    <div class="grid gap-3 rounded-xl border border-white/[0.08] bg-zinc-900/50 p-3.5 print:hidden sm:grid-cols-12">
       <div class="relative sm:col-span-6">
-        <Search class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+        <Search class="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-zinc-500" />
         <input
           type="text"
           bind:value={searchQuery}
-          placeholder="ค้นหาคำในบันทึกประชุม หัวข้อ งานที่มอบหมาย หรือสถานที่..."
-          class="w-full rounded-xl border border-slate-200 py-2 pl-10 pr-3 text-sm focus:border-indigo-500 focus:outline-none"
+          placeholder="ค้นหาคำในบันทึกประชุม หัวข้อ งานที่มอบหมาย..."
+          class="w-full rounded-lg border border-white/10 bg-zinc-950 py-2 pl-9 pr-3 text-xs text-zinc-100 placeholder:text-zinc-600 focus:border-zinc-500 focus:outline-none"
         />
       </div>
 
       <div class="sm:col-span-3">
         <select
           bind:value={monthFilter}
-          class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none"
+          class="w-full rounded-lg border border-white/10 bg-zinc-950 px-3 py-2 text-xs text-zinc-200 focus:border-zinc-500 focus:outline-none"
         >
           <option value="all">ทุกเดือน ({meetings.length} ครั้ง)</option>
           {#each availableMonths as ym}
@@ -225,11 +225,11 @@
         </select>
       </div>
 
-      <label class="flex cursor-pointer items-center gap-2 rounded-xl bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-700 sm:col-span-3">
+      <label class="flex cursor-pointer items-center gap-2 rounded-lg border border-white/[0.06] bg-zinc-950/60 px-3 py-2 text-xs font-medium text-zinc-300 sm:col-span-3">
         <input
           type="checkbox"
           bind:checked={onlyRecorded}
-          class="h-4 w-4 rounded border-slate-300 text-indigo-600"
+          class="h-3.5 w-3.5 rounded border-zinc-700 bg-zinc-900 accent-zinc-100"
         />
         เฉพาะที่มีบันทึกสรุปแล้ว
       </label>
@@ -237,50 +237,43 @@
 
     <div class="grid gap-6 lg:grid-cols-12">
       <div class="space-y-3 print:hidden lg:col-span-4">
-        <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500">
-          รายการประชุม ({filteredMeetings.length} รายการ)
+        <h2 class="text-xs font-semibold uppercase tracking-wider text-zinc-500">
+          รายการประชุม ({filteredMeetings.length})
         </h2>
 
         {#if filteredMeetings.length === 0}
-          <div class="rounded-2xl border border-slate-200 bg-white p-8 text-center text-xs text-slate-500">
+          <div class="rounded-xl border border-dashed border-white/10 bg-zinc-900/30 p-8 text-center text-xs text-zinc-500">
             ไม่พบบันทึกการประชุมที่ตรงกับคำค้นหา
           </div>
         {:else}
-          <div class="max-h-[640px] space-y-2.5 overflow-y-auto pr-1">
+          <div class="max-h-[640px] space-y-2 overflow-y-auto pr-1">
             {#each filteredMeetings as m (m.id)}
               {@const isSelected = m.id === selectedId}
               {@const hasMinutes = Boolean(m.summary?.trim()) || Boolean(m.action_items?.trim())}
               <button
                 type="button"
                 onclick={() => (selectedId = m.id)}
-                class="w-full rounded-2xl border p-4 text-left transition-all {isSelected
-                  ? role === 'member'
-                    ? 'border-emerald-600 bg-emerald-50/50 shadow-sm ring-1 ring-emerald-600'
-                    : 'border-indigo-600 bg-indigo-50/50 shadow-sm ring-1 ring-indigo-600'
-                  : 'border-slate-200 bg-white hover:border-slate-300 hover:bg-slate-50'}"
+                class="w-full rounded-xl border p-3.5 text-left transition-colors {isSelected
+                  ? 'border-white/25 bg-zinc-800/80'
+                  : 'border-white/[0.06] bg-zinc-900/40 hover:border-white/15 hover:bg-zinc-800/40'}"
               >
                 <div class="flex items-center justify-between gap-2">
-                  <span class="text-xs font-bold text-slate-600">
+                  <span class="text-[11px] font-medium tabular-nums text-zinc-400">
                     {formatThaiDateShort(m.meeting_date)}
                   </span>
                   {#if hasMinutes}
-                    <span class="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] font-bold text-emerald-700">
+                    <span class="inline-flex items-center gap-1 rounded-md border border-emerald-500/20 bg-emerald-500/10 px-1.5 py-0.5 text-[10px] font-medium text-emerald-400">
                       <CheckCircle2 class="h-3 w-3" />
-                      มีบันทึกประชุม
+                      มีบันทึก
                     </span>
                   {:else}
-                    <span class="rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-medium text-slate-500">
-                      รอจดสรุป
-                    </span>
+                    <span class="text-[10px] text-zinc-500">รอจดสรุป</span>
                   {/if}
                 </div>
-                <h3 class="mt-1.5 font-bold text-slate-900">{m.title}</h3>
-                <p class="mt-1.5 line-clamp-2 text-xs {m.summary ? 'text-slate-600' : 'text-slate-400'}">
-                  {m.summary || "ยังไม่มีสรุปผลการประชุม"}
-                </p>
-                <div class="mt-2.5 flex items-center justify-between text-[11px] text-slate-400">
-                  <span>เวลา {m.start_time} - {m.end_time} น.</span>
-                  <span>เข้าร่วม {m.present_count + m.late_count}/{m.total_members} คน</span>
+                <h3 class="mt-1.5 text-sm font-medium text-zinc-100">{m.title}</h3>
+                <div class="mt-2 flex items-center justify-between text-[11px] tabular-nums text-zinc-500">
+                  <span>{m.start_time} - {m.end_time} น.</span>
+                  <span>{m.present_count + m.late_count}/{m.total_members} คน</span>
                 </div>
               </button>
             {/each}
@@ -292,32 +285,32 @@
         {#if detailLoading}
           <SkeletonLoader variant="document" />
         {:else if !selectedMeeting}
-          <div class="rounded-2xl border border-slate-200 bg-white p-12 text-center text-slate-500">
+          <div class="rounded-xl border border-dashed border-white/10 bg-zinc-900/30 p-12 text-center text-xs text-zinc-500">
             เลือกรายการประชุมทางด้านซ้ายเพื่อเปิดอ่านบันทึกการประชุม
           </div>
         {:else}
-          <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm print:border-0 print:p-0 print:shadow-none sm:p-8">
-            <div class="flex flex-col gap-4 border-b border-slate-200 pb-5 sm:flex-row sm:items-start sm:justify-between">
+          <div class="rounded-xl border border-white/[0.08] bg-zinc-900/50 p-6 print:border-0 print:bg-white print:p-0 print:text-black sm:p-7">
+            <div class="flex flex-col gap-4 border-b border-white/[0.08] pb-5 sm:flex-row sm:items-start sm:justify-between">
               <div>
-                <div class="inline-flex items-center gap-1.5 rounded-lg bg-slate-100 px-2.5 py-1 text-xs font-bold text-slate-700">
-                  <BookOpen class="h-3.5 w-3.5 text-indigo-600" />
+                <div class="inline-flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-wider text-zinc-500">
+                  <BookOpen class="h-3.5 w-3.5" />
                   รายงานบันทึกการประชุม
                 </div>
-                <h2 class="mt-2.5 text-xl font-bold text-slate-900 sm:text-2xl">
+                <h2 class="mt-1.5 text-xl font-semibold tracking-tight text-zinc-100">
                   {selectedMeeting.title}
                 </h2>
-                <div class="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-xs text-slate-600 sm:text-sm">
+                <div class="mt-2.5 flex flex-wrap gap-x-4 gap-y-1.5 text-xs text-zinc-400">
                   <span class="inline-flex items-center gap-1.5">
-                    <Calendar class="h-4 w-4 text-indigo-600" />
+                    <Calendar class="h-3.5 w-3.5 text-zinc-500" />
                     {formatThaiDateFull(selectedMeeting.meeting_date)}
                   </span>
-                  <span class="inline-flex items-center gap-1.5">
-                    <Clock class="h-4 w-4 text-indigo-600" />
+                  <span class="inline-flex items-center gap-1.5 tabular-nums">
+                    <Clock class="h-3.5 w-3.5 text-zinc-500" />
                     {selectedMeeting.start_time} - {selectedMeeting.end_time} น.
                   </span>
                   {#if selectedMeeting.location}
                     <span class="inline-flex items-center gap-1.5">
-                      <MapPin class="h-4 w-4 text-indigo-600" />
+                      <MapPin class="h-3.5 w-3.5 text-zinc-500" />
                       {selectedMeeting.location}
                     </span>
                   {/if}
@@ -328,10 +321,10 @@
                 <button
                   type="button"
                   onclick={() => (editing = true)}
-                  class="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-indigo-600 px-4 py-2 text-xs font-bold text-white shadow-xs transition hover:bg-indigo-700 print:hidden"
+                  class="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-zinc-100 px-3.5 py-2 text-xs font-semibold text-zinc-950 transition hover:bg-white print:hidden"
                 >
                   <Edit3 class="h-3.5 w-3.5" />
-                  แก้ไข / จดบันทึกประชุม
+                  แก้ไขบันทึก
                 </button>
               {/if}
             </div>
@@ -339,19 +332,19 @@
             {#if role === "president" && editing}
               <form onsubmit={handleSaveMinutes} class="mt-6 space-y-5">
                 <div>
-                  <label for="m-agenda" class="mb-1.5 block text-sm font-bold text-slate-800">
+                  <label for="m-agenda" class="mb-1.5 block text-xs font-medium text-zinc-400">
                     1. วาระการประชุม (Agenda)
                   </label>
                   <textarea
                     id="m-agenda"
                     rows={4}
                     bind:value={draftAgenda}
-                    class="w-full rounded-xl border border-slate-300 p-3 text-sm focus:border-indigo-500 focus:outline-none"
+                    class="w-full rounded-xl border border-white/10 bg-zinc-950/80 p-3 text-sm text-zinc-100 focus:border-zinc-500 focus:outline-none"
                   ></textarea>
                 </div>
 
                 <div>
-                  <span class="mb-1.5 block text-sm font-bold text-slate-800">
+                  <span class="mb-1.5 block text-xs font-medium text-zinc-400">
                     2. บันทึกรายละเอียด / สรุปมติที่ประชุม
                   </span>
                   <WysiwygEditor
@@ -361,7 +354,7 @@
                 </div>
 
                 <div>
-                  <span class="mb-1.5 block text-sm font-bold text-slate-800">
+                  <span class="mb-1.5 block text-xs font-medium text-zinc-400">
                     3. งานที่มอบหมาย / สิ่งที่ต้องทำต่อ (Action Items)
                   </span>
                   <WysiwygEditor
@@ -372,97 +365,97 @@
                 </div>
 
                 <div>
-                  <label for="m-recorder" class="mb-1.5 block text-sm font-bold text-slate-800">
+                  <label for="m-recorder" class="mb-1.5 block text-xs font-medium text-zinc-400">
                     ผู้จดบันทึกการประชุม
                   </label>
                   <input
                     id="m-recorder"
                     type="text"
                     bind:value={draftRecorder}
-                    class="w-full max-w-sm rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:border-indigo-500 focus:outline-none"
+                    class="w-full max-w-sm rounded-lg border border-white/10 bg-zinc-950 px-3 py-2 text-sm text-zinc-100 focus:border-zinc-500 focus:outline-none"
                   />
                 </div>
 
-                <div class="flex justify-end gap-2.5 border-t border-slate-100 pt-4">
+                <div class="flex justify-end gap-2 border-t border-white/[0.08] pt-4">
                   <button
                     type="button"
                     onclick={() => (editing = false)}
-                    class="inline-flex items-center gap-1 rounded-xl px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-100"
+                    class="inline-flex items-center gap-1 rounded-lg px-3.5 py-2 text-xs font-medium text-zinc-400 hover:bg-zinc-800 hover:text-zinc-200"
                   >
-                    <X class="h-4 w-4" />
+                    <X class="h-3.5 w-3.5" />
                     ยกเลิก
                   </button>
                   <button
                     type="submit"
                     disabled={saving}
-                    class="inline-flex items-center gap-1.5 rounded-xl bg-indigo-600 px-5 py-2.5 text-xs font-bold text-white shadow-sm hover:bg-indigo-700 disabled:opacity-60"
+                    class="inline-flex items-center gap-1.5 rounded-lg bg-zinc-100 px-4 py-2 text-xs font-semibold text-zinc-950 transition hover:bg-white disabled:opacity-50"
                   >
-                    <Save class="h-4 w-4" />
-                    {saving ? "กำลังบันทึก..." : "บันทึกรายงานการประชุม"}
+                    <Save class="h-3.5 w-3.5" />
+                    {saving ? "กำลังบันทึก..." : "บันทึกรายงาน"}
                   </button>
                 </div>
               </form>
             {:else}
               <div class="mt-6 space-y-6">
                 <section>
-                  <h3 class="flex items-center gap-2 text-sm font-bold text-slate-900">
-                    <FileText class="h-4 w-4 text-indigo-600" />
+                  <h3 class="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-zinc-400">
+                    <FileText class="h-3.5 w-3.5 text-zinc-500" />
                     1. วาระการประชุม
                   </h3>
-                  <div class="mt-2 whitespace-pre-line rounded-xl border border-slate-100 bg-slate-50 p-4 text-sm leading-relaxed text-slate-700">
+                  <div class="mt-2 whitespace-pre-line rounded-lg border border-white/[0.06] bg-zinc-950/50 p-4 text-sm leading-relaxed text-zinc-300">
                     {selectedMeeting.agenda || "ไม่ได้ระบุวาระการประชุม"}
                   </div>
                 </section>
 
                 <section>
-                  <h3 class="flex items-center gap-2 text-sm font-bold text-slate-900">
-                    <BookOpen class="h-4 w-4 text-indigo-600" />
+                  <h3 class="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-zinc-400">
+                    <BookOpen class="h-3.5 w-3.5 text-zinc-500" />
                     2. บันทึกผลการประชุม / มติที่ประชุม
                   </h3>
                   {#if selectedMeeting.summary}
-                    <div class="prose prose-sm mt-2 max-w-none rounded-xl border border-indigo-100 bg-indigo-50/40 p-4 text-sm leading-relaxed text-slate-800 [&_h1]:text-base [&_h1]:font-bold [&_h2]:text-sm [&_h2]:font-bold [&_ul]:list-disc [&_ul]:pl-5 [&_ol]:list-decimal [&_ol]:pl-5">
+                    <div class="prose prose-sm prose-invert mt-2 max-w-none rounded-lg border border-white/[0.06] bg-zinc-950/50 p-4 text-sm leading-relaxed text-zinc-200 [&_h1]:text-base [&_h1]:font-semibold [&_h2]:text-sm [&_h2]:font-semibold [&_ul]:list-disc [&_ul]:pl-5 [&_ol]:list-decimal [&_ol]:pl-5">
                       {@html selectedMeeting.summary}
                     </div>
                   {:else}
-                    <div class="mt-2 rounded-xl border border-dashed border-slate-200 p-6 text-center text-xs text-slate-400">
+                    <div class="mt-2 rounded-lg border border-dashed border-white/10 p-6 text-center text-xs text-zinc-500">
                       ยังไม่มีการจดบันทึกสรุปผลการประชุมในรอบนี้
                     </div>
                   {/if}
                 </section>
 
                 <section>
-                  <h3 class="flex items-center gap-2 text-sm font-bold text-slate-900">
-                    <CheckSquare class="h-4 w-4 text-emerald-600" />
+                  <h3 class="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-zinc-400">
+                    <CheckSquare class="h-3.5 w-3.5 text-emerald-400/80" />
                     3. งานที่มอบหมาย / สิ่งที่ต้องดำเนินการต่อ
                   </h3>
                   {#if selectedMeeting.action_items}
-                    <div class="prose prose-sm mt-2 max-w-none rounded-xl border border-emerald-100 bg-emerald-50/40 p-4 text-sm leading-relaxed text-slate-800 [&_h1]:text-base [&_h1]:font-bold [&_h2]:text-sm [&_h2]:font-bold [&_ul]:list-disc [&_ul]:pl-5 [&_ol]:list-decimal [&_ol]:pl-5">
+                    <div class="prose prose-sm prose-invert mt-2 max-w-none rounded-lg border border-white/[0.06] bg-zinc-950/50 p-4 text-sm leading-relaxed text-zinc-200 [&_h1]:text-base [&_h1]:font-semibold [&_h2]:text-sm [&_h2]:font-semibold [&_ul]:list-disc [&_ul]:pl-5 [&_ol]:list-decimal [&_ol]:pl-5">
                       {@html selectedMeeting.action_items}
                     </div>
                   {:else}
-                    <div class="mt-2 rounded-xl border border-dashed border-slate-200 p-4 text-center text-xs text-slate-400">
+                    <div class="mt-2 rounded-lg border border-dashed border-white/10 p-4 text-center text-xs text-zinc-500">
                       ไม่มีรายการงานที่มอบหมายเพิ่มเติม
                     </div>
                   {/if}
                 </section>
 
                 <LazySection skeletonVariant="list" rows={2}>
-                  <section class="border-t border-slate-100 pt-5">
-                    <h3 class="flex items-center gap-2 text-sm font-bold text-slate-900">
-                      <Users class="h-4 w-4 text-indigo-600" />
-                      4. สรุปผู้เข้าร่วมประชุม ({attendedMembers.length}/{roster.length} คน)
+                  <section class="border-t border-white/[0.06] pt-5">
+                    <h3 class="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-zinc-400">
+                      <Users class="h-3.5 w-3.5 text-zinc-500" />
+                      4. ผู้เข้าร่วมประชุม ({attendedMembers.length}/{roster.length} คน)
                     </h3>
 
-                    <div class="mt-3 flex flex-wrap gap-2">
+                    <div class="mt-3 flex flex-wrap gap-1.5">
                       {#if attendedMembers.length === 0}
-                        <span class="text-xs text-slate-400">ยังไม่มีข้อมูลผู้เช็คชื่อเข้าร่วม</span>
+                        <span class="text-xs text-zinc-500">ยังไม่มีข้อมูลผู้เช็คชื่อเข้าร่วม</span>
                       {:else}
                         {#each attendedMembers as r (r.member_id)}
-                          <span class="inline-flex items-center gap-1 rounded-full bg-slate-100 px-3 py-1 text-xs font-medium text-slate-700">
-                            <span class="font-bold text-slate-900">น้อง{r.nickname}</span>
-                            <span class="text-slate-500">({r.department})</span>
+                          <span class="inline-flex items-center gap-1 rounded-md border border-white/[0.06] bg-zinc-950/70 px-2.5 py-1 text-xs text-zinc-300">
+                            <span class="font-medium text-zinc-100">น้อง{r.nickname}</span>
+                            <span class="text-zinc-500">({r.department})</span>
                             {#if r.status === "late"}
-                              <span class="text-[10px] font-semibold text-amber-600">• สาย</span>
+                              <span class="text-[10px] font-medium text-amber-400">· สาย</span>
                             {/if}
                           </span>
                         {/each}
@@ -470,8 +463,8 @@
                     </div>
 
                     {#if leaveMembers.length > 0}
-                      <p class="mt-2.5 text-xs text-slate-500">
-                        <span class="font-semibold text-slate-700">แจ้งลา ({leaveMembers.length} คน): </span>
+                      <p class="mt-2.5 text-xs text-zinc-500">
+                        <span class="font-medium text-zinc-300">แจ้งลา ({leaveMembers.length} คน): </span>
                         {leaveMembers.map((r) => `น้อง${r.nickname}${r.note ? ` (${r.note})` : ""}`).join(", ")}
                       </p>
                     {/if}
@@ -479,14 +472,14 @@
                 </LazySection>
 
                 {#if selectedMeeting.recorder_name || selectedMeeting.minutes_updated_at}
-                  <div class="flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-4 text-xs text-slate-400">
+                  <div class="flex flex-wrap items-center justify-between gap-2 border-t border-white/[0.06] pt-4 text-xs text-zinc-500">
                     <span class="inline-flex items-center gap-1.5">
                       <User class="h-3.5 w-3.5" />
-                      ผู้จดบันทึก: <strong class="text-slate-600">{selectedMeeting.recorder_name || "ไม่ได้ระบุ"}</strong>
+                      ผู้จดบันทึก: <span class="font-medium text-zinc-300">{selectedMeeting.recorder_name || "ไม่ได้ระบุ"}</span>
                     </span>
                     {#if selectedMeeting.minutes_updated_at}
-                      <span>
-                        อัปเดตบันทึกล่าสุด: {formatThaiDateShort(selectedMeeting.minutes_updated_at.slice(0, 10))}
+                      <span class="tabular-nums">
+                        อัปเดตล่าสุด: {formatThaiDateShort(selectedMeeting.minutes_updated_at.slice(0, 10))}
                         เวลา {formatTimeFromIso(selectedMeeting.minutes_updated_at)}
                       </span>
                     {/if}

@@ -24,17 +24,17 @@
 </script>
 
 {#if open}
-  <div class="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4 backdrop-blur-sm">
-    <div class="max-h-[90vh] w-full {widthClass} overflow-y-auto rounded-2xl bg-white p-6 shadow-xl">
-      <div class="mb-4 flex items-center justify-between border-b border-slate-100 pb-3">
-        <h2 class="text-lg font-bold text-slate-900">{title}</h2>
+  <div class="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm">
+    <div class="max-h-[90vh] w-full {widthClass} overflow-y-auto rounded-xl border border-white/10 bg-[#121215] p-6 shadow-2xl">
+      <div class="mb-5 flex items-center justify-between border-b border-white/[0.08] pb-3.5">
+        <h2 class="text-base font-semibold tracking-tight text-zinc-100">{title}</h2>
         <button
           type="button"
           onclick={onclose}
-          class="rounded-lg p-1 text-slate-400 transition hover:bg-slate-100 hover:text-slate-700"
+          class="rounded-lg p-1 text-zinc-500 transition hover:bg-zinc-800 hover:text-zinc-200"
           aria-label="ปิดหน้าต่าง"
         >
-          <X class="h-5 w-5" />
+          <X class="h-4 w-4" />
         </button>
       </div>
       {@render children()}

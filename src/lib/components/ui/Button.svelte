@@ -24,22 +24,22 @@
 
   const variantClasses = $derived(
     variant === "secondary"
-      ? "bg-slate-100 text-slate-900 hover:bg-slate-200"
+      ? "bg-zinc-800 text-zinc-100 hover:bg-zinc-700"
       : variant === "outline"
-        ? "border border-slate-200 bg-white text-slate-700 hover:bg-slate-50"
+        ? "border border-white/10 bg-zinc-900/60 text-zinc-200 hover:bg-zinc-800"
         : variant === "destructive"
-          ? "bg-rose-600 text-white hover:bg-rose-700"
+          ? "border border-rose-500/30 bg-rose-500/15 text-rose-300 hover:bg-rose-500/25"
           : variant === "ghost"
-            ? "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
-            : "bg-indigo-600 text-white shadow-sm hover:bg-indigo-700"
+            ? "text-zinc-400 hover:bg-zinc-800/80 hover:text-zinc-100"
+            : "bg-zinc-100 text-zinc-950 hover:bg-white"
   );
 
   const sizeClasses = $derived(
     size === "sm"
       ? "px-3 py-1.5 text-xs rounded-lg"
       : size === "lg"
-        ? "px-5 py-3 text-sm rounded-xl"
-        : "px-4 py-2 text-xs sm:text-sm rounded-xl"
+        ? "px-5 py-2.5 text-sm rounded-xl"
+        : "px-3.5 py-2 text-xs sm:text-sm rounded-lg"
   );
 </script>
 
@@ -48,7 +48,7 @@
   {disabled}
   {onclick}
   class={cn(
-    "inline-flex items-center justify-center gap-1.5 font-semibold transition-all disabled:pointer-events-none disabled:opacity-50",
+    "inline-flex items-center justify-center gap-1.5 font-medium transition-colors disabled:pointer-events-none disabled:opacity-50",
     variantClasses,
     sizeClasses,
     className

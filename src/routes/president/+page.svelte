@@ -2,14 +2,13 @@
   import { onMount } from "svelte";
   import { page } from "$app/state";
   import { goto } from "$app/navigation";
-  import { BookOpen, Plus } from "lucide-svelte";
+  import { ClipboardEdit, Plus } from "lucide-svelte";
   import PresidentGuard from "$lib/components/PresidentGuard.svelte";
   import SkeletonLoader from "$lib/components/SkeletonLoader.svelte";
   import LazySection from "$lib/components/LazySection.svelte";
   import MeetingCalendar from "$lib/components/president/MeetingCalendar.svelte";
   import MeetingListSidebar from "$lib/components/president/MeetingListSidebar.svelte";
   import MeetingControlCard from "$lib/components/president/MeetingControlCard.svelte";
-  import MinutesRecorderCard from "$lib/components/president/MinutesRecorderCard.svelte";
   import AttendanceRosterCard from "$lib/components/president/AttendanceRosterCard.svelte";
   import MeetingFormModal from "$lib/components/president/MeetingFormModal.svelte";
   import { getTodayBangkok } from "$lib/date-thai";
@@ -148,33 +147,6 @@
     }
   }
 
-  async function handleSaveMinutes(payload: {
-    agenda: string;
-    summary: string;
-    action_items: string;
-    recorder_name: string;
-  }): Promise<boolean> {
-    if (!meetingDetail) return false;
-    try {
-      const res = await fetch(`/api/meetings/${meetingDetail.id}`, {
-        method: "PATCH",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
-      });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      await Promise.all([
-        loadMeetings(meetingDetail.id),
-        loadMeetingDetail(meetingDetail.id),
-      ]);
-      toast.success("บันทึกรายงานการประชุมเรียบร้อย สมาชิกเปิดอ่านย้อนหลังได้ทันที");
-      return true;
-    } catch (err) {
-      logError("PresidentPage:handleSaveMinutes", "Failed to save minutes", err);
-      toast.error("ไม่สามารถบันทึกการประชุมได้");
-      return false;
-    }
-  }
-
   async function handleDeleteMeeting() {
     if (!meetingDetail) return;
     if (!window.confirm(`ต้องการลบการประชุม "${meetingDetail.title}" ใช่หรือไม่?`)) return;
@@ -230,21 +202,21 @@
     <div class="space-y-6">
       <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 class="text-2xl font-bold text-slate-900">
-            จัดการนัดประชุม & จดบันทึกการประชุม
+          <h1 class="text-xl font-semibold tracking-tight text-zinc-100 sm:text-2xl">
+            จัดการนัดประชุม
           </h1>
-          <p class="text-sm text-slate-500">
-            เปิดรหัส PIN ให้สมาชิกเช็คชื่อ จดบันทึกมติที่ประชุมในแต่ละวัน และดูรายชื่อผู้เข้าร่วม
+          <p class="mt-0.5 text-xs text-zinc-400">
+            สร้างและจัดการนัดประชุม เจนรหัส OTP ให้สมาชิกเช็คชื่อ และดูรายชื่อผู้เข้าร่วม
           </p>
         </div>
 
-        <div class="flex flex-wrap items-center gap-2.5">
+        <div class="flex flex-wrap items-center gap-2">
           <a
-            href="/president/minutes"
-            class="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 shadow-xs transition hover:bg-slate-50"
+            href={meetingDetail ? `/president/notes/${meetingDetail.id}` : "/president/notes"}
+            class="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-zinc-900 px-3.5 py-2 text-xs font-medium text-zinc-200 transition hover:bg-zinc-800"
           >
-            <BookOpen class="h-4 w-4 text-indigo-600" />
-            ดูคลังบันทึกย้อนหลัง
+            <ClipboardEdit class="h-3.5 w-3.5 text-zinc-400" />
+            ไปหน้าจดบันทึก
           </a>
           <button
             type="button"
@@ -252,9 +224,9 @@
               editingMeeting = null;
               modalOpen = true;
             }}
-            class="inline-flex items-center gap-1.5 rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700"
+            class="inline-flex items-center gap-1.5 rounded-lg bg-zinc-100 px-3.5 py-2 text-xs font-semibold text-zinc-950 transition hover:bg-white"
           >
-            <Plus class="h-4 w-4" />
+            <Plus class="h-3.5 w-3.5" />
             สร้างนัดประชุมใหม่
           </button>
         </div>
@@ -283,7 +255,7 @@
 
         <div class="space-y-6 lg:col-span-8">
           {#if !meetingDetail}
-            <div class="rounded-2xl border border-slate-200 bg-white p-12 text-center text-slate-500">
+            <div class="rounded-xl border border-dashed border-white/10 bg-zinc-900/30 p-12 text-center text-xs text-zinc-500">
               เลือกการประชุมทางซ้าย หรือกด &ldquo;สร้างนัดประชุมใหม่&rdquo; เพื่อเริ่มต้น
             </div>
           {:else}
@@ -298,11 +270,6 @@
               ontoggleCheckin={handleToggleCheckinOpen}
               oncopyLink={handleCopyMemberLink}
               onrefresh={() => loadMeetingDetail(meetingDetail!.id)}
-            />
-
-            <MinutesRecorderCard
-              meeting={meetingDetail}
-              onsaveMinutes={handleSaveMinutes}
             />
 
             <LazySection skeletonVariant="table" rows={5}>

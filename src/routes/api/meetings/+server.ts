@@ -49,8 +49,9 @@ export const GET: RequestHandler = async ({ url }) => {
         action_items: String(r.action_items ?? ""),
         recorder_name: String(r.recorder_name ?? ""),
         minutes_updated_at: String(r.minutes_updated_at ?? ""),
-        requires_pin: hasPin,
-        pin_code: hidePin ? "" : String(r.pin_code ?? ""),
+        requires_pin: false,
+        pin_code: "",
+        otp_code: hidePin ? "" : String(r.otp_code ?? ""),
       };
     });
 

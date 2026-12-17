@@ -135,12 +135,7 @@ function ensureMigrations(db: SqliteDatabase): void {
     db.exec("ALTER TABLE meetings ADD COLUMN otp_expires_at TEXT NOT NULL DEFAULT '';");
   }
 
-  const passcodeRow = db
-    .prepare("SELECT value FROM app_settings WHERE key = 'president_passcode'")
-    .get();
-  if (!passcodeRow) {
-    db.prepare("INSERT INTO app_settings (key, value) VALUES ('president_passcode', '123456')").run();
-  }
+  db.prepare("DELETE FROM app_settings WHERE key = 'president_passcode'").run();
 }
 
 function seedIfEmpty(db: SqliteDatabase): void {

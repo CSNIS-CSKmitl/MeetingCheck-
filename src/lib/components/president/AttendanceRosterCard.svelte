@@ -47,14 +47,14 @@
   });
 </script>
 
-<div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
+<div class="rounded-xl border border-white/[0.08] bg-zinc-900/50 p-5 sm:p-6">
   <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
     <div>
-      <h3 class="text-base font-bold text-slate-900">
-        รายชื่อสมาชิกในรอบนี้ ({counts.present + counts.late}/{counts.total} คน)
+      <h3 class="text-base font-semibold tracking-tight text-zinc-100">
+        รายชื่อผู้เข้าร่วม <span class="font-normal tabular-nums text-zinc-400">({counts.present + counts.late}/{counts.total})</span>
       </h3>
-      <p class="text-xs text-slate-500">
-        สมาชิกที่เช็คชื่อเองจะขึ้นอัตโนมัติ หรือประธานกดปรับสถานะด้านขวาได้เลย
+      <p class="mt-0.5 text-xs text-zinc-500">
+        อัปเดตอัตโนมัติเมื่อสมาชิกเช็คชื่อ หรือกดปรับสถานะด้านขวา
       </p>
     </div>
 
@@ -62,42 +62,42 @@
       <button
         type="button"
         onclick={onrefresh}
-        class="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+        class="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-zinc-900 px-3 py-1.5 text-xs font-medium text-zinc-300 transition hover:bg-zinc-800 hover:text-zinc-100"
       >
         <RefreshCw class="h-3.5 w-3.5" />
         รีเฟรช
       </button>
       <a
         href="/api/export?type=meeting&meetingId={meetingId}"
-        class="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 px-3.5 py-2 text-xs font-semibold text-white shadow-sm hover:bg-emerald-700"
+        class="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-zinc-900 px-3 py-1.5 text-xs font-medium text-zinc-200 transition hover:bg-zinc-800"
       >
-        <Download class="h-3.5 w-3.5" />
-        Export รอบนี้ (CSV)
+        <Download class="h-3.5 w-3.5 text-emerald-400" />
+        Export CSV
       </a>
     </div>
   </div>
 
-  <div class="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
-    <div class="rounded-xl border border-emerald-100 bg-emerald-50/70 p-3">
-      <span class="text-xs font-medium text-emerald-700">มาทันเวลา</span>
-      <p class="mt-0.5 text-2xl font-bold text-emerald-800">{counts.present}</p>
+  <div class="mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+    <div class="rounded-lg border border-white/[0.06] bg-zinc-950/60 p-3">
+      <span class="text-[11px] font-medium text-zinc-500">มาทันเวลา</span>
+      <p class="mt-1 text-xl font-semibold tabular-nums text-emerald-400">{counts.present}</p>
     </div>
-    <div class="rounded-xl border border-amber-100 bg-amber-50/70 p-3">
-      <span class="text-xs font-medium text-amber-700">มาสาย</span>
-      <p class="mt-0.5 text-2xl font-bold text-amber-800">{counts.late}</p>
+    <div class="rounded-lg border border-white/[0.06] bg-zinc-950/60 p-3">
+      <span class="text-[11px] font-medium text-zinc-500">มาสาย</span>
+      <p class="mt-1 text-xl font-semibold tabular-nums text-amber-400">{counts.late}</p>
     </div>
-    <div class="rounded-xl border border-sky-100 bg-sky-50/70 p-3">
-      <span class="text-xs font-medium text-sky-700">แจ้งลา</span>
-      <p class="mt-0.5 text-2xl font-bold text-sky-800">{counts.leave}</p>
+    <div class="rounded-lg border border-white/[0.06] bg-zinc-950/60 p-3">
+      <span class="text-[11px] font-medium text-zinc-500">แจ้งลา</span>
+      <p class="mt-1 text-xl font-semibold tabular-nums text-sky-400">{counts.leave}</p>
     </div>
-    <div class="rounded-xl border border-rose-100 bg-rose-50/70 p-3">
-      <span class="text-xs font-medium text-rose-700">ยังไม่เช็คชื่อ / ขาด</span>
-      <p class="mt-0.5 text-2xl font-bold text-rose-800">{counts.unchecked}</p>
+    <div class="rounded-lg border border-white/[0.06] bg-zinc-950/60 p-3">
+      <span class="text-[11px] font-medium text-zinc-500">ยังไม่เช็ค / ขาด</span>
+      <p class="mt-1 text-xl font-semibold tabular-nums text-rose-400">{counts.unchecked}</p>
     </div>
   </div>
 
   <div class="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-    <div class="flex flex-wrap gap-1.5">
+    <div class="flex flex-wrap gap-1">
       {#each [
         ["all", `ทั้งหมด (${counts.total})`],
         ["checked", `มา/สาย (${counts.present + counts.late})`],
@@ -107,9 +107,9 @@
         <button
           type="button"
           onclick={() => (rosterFilter = key)}
-          class="rounded-lg px-3 py-1.5 text-xs font-semibold transition {rosterFilter === key
-            ? 'bg-slate-900 text-white'
-            : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}"
+          class="rounded-lg px-2.5 py-1.5 text-xs font-medium transition {rosterFilter === key
+            ? 'bg-zinc-100 text-zinc-950'
+            : 'bg-zinc-900 text-zinc-400 hover:bg-zinc-800 hover:text-zinc-200'}"
         >
           {label}
         </button>
@@ -117,12 +117,12 @@
     </div>
 
     <div class="relative sm:w-56">
-      <Search class="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400" />
+      <Search class="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-zinc-500" />
       <input
         type="text"
         bind:value={rosterSearch}
-        placeholder="ค้นหาชื่อสมาชิก / ฝ่าย..."
-        class="w-full rounded-lg border border-slate-200 py-1.5 pl-8 pr-3 text-xs focus:border-indigo-500 focus:outline-none"
+        placeholder="ค้นหาชื่อ / ฝ่าย..."
+        class="w-full rounded-lg border border-white/10 bg-zinc-950 py-1.5 pl-8 pr-3 text-xs text-zinc-100 placeholder:text-zinc-600 focus:border-zinc-500 focus:outline-none"
       />
     </div>
   </div>
@@ -130,58 +130,58 @@
   <div class="mt-4 overflow-x-auto">
     <table class="w-full min-w-[640px] text-left text-sm">
       <thead>
-        <tr class="border-b border-slate-200 text-xs font-semibold text-slate-500">
-          <th class="pb-2.5 pr-3">รหัส / ชื่อสมาชิก</th>
+        <tr class="border-b border-white/[0.08] text-[11px] font-medium uppercase tracking-wider text-zinc-500">
+          <th class="pb-2.5 pr-3">สมาชิก</th>
           <th class="pb-2.5 px-3">ชั้นปี / ฝ่าย</th>
-          <th class="pb-2.5 px-3">สถานะ & เวลาเช็คชื่อ</th>
+          <th class="pb-2.5 px-3">สถานะ</th>
           <th class="pb-2.5 px-3">หมายเหตุ</th>
-          <th class="pb-2.5 pl-3 text-right">ปรับสถานะ (ประธาน)</th>
+          <th class="pb-2.5 pl-3 text-right">ปรับสถานะ</th>
         </tr>
       </thead>
-      <tbody class="divide-y divide-slate-100">
+      <tbody class="divide-y divide-white/[0.05]">
         {#each filteredRoster as r (r.member_id)}
-          <tr class="hover:bg-slate-50/70">
+          <tr class="transition hover:bg-white/[0.02]">
             <td class="py-3 pr-3">
-              <div class="flex items-center gap-2">
-                <span class="rounded bg-slate-100 px-1.5 py-0.5 text-[11px] font-bold text-slate-600">
+              <div class="flex items-center gap-2.5">
+                <span class="rounded border border-white/[0.08] bg-zinc-950 px-1.5 py-0.5 font-mono text-[11px] text-zinc-400">
                   {r.member_code}
                 </span>
                 <div>
-                  <p class="font-bold text-slate-900">น้อง{r.nickname}</p>
-                  <p class="text-xs text-slate-500">{r.full_name}</p>
+                  <p class="font-medium text-zinc-100">น้อง{r.nickname}</p>
+                  <p class="text-xs text-zinc-500">{r.full_name}</p>
                 </div>
               </div>
             </td>
-            <td class="py-3 px-3 text-xs text-slate-600">
-              <span class="font-medium text-slate-800">{r.year_level}</span>
-              <span class="block text-slate-500">{r.department}</span>
+            <td class="py-3 px-3 text-xs text-zinc-400">
+              <span class="font-medium text-zinc-300">{r.year_level}</span>
+              <span class="block text-zinc-500">{r.department}</span>
             </td>
             <td class="py-3 px-3">
               <StatusBadge status={r.status} />
               {#if r.checked_in_at && r.status && r.status !== "absent"}
-                <span class="mt-0.5 block text-[11px] text-slate-400">
+                <span class="mt-0.5 block font-mono text-[11px] text-zinc-500">
                   {formatTimeFromIso(r.checked_in_at)}
                 </span>
               {/if}
             </td>
-            <td class="max-w-[160px] py-3 px-3 text-xs text-slate-600">
-              {r.note || "-"}
+            <td class="max-w-[160px] py-3 px-3 text-xs text-zinc-400">
+              {r.note || "—"}
             </td>
             <td class="py-3 pl-3 text-right">
               <div class="inline-flex items-center gap-1">
                 {#each [
-                  ["present", "มา", "bg-emerald-600 text-white"],
-                  ["late", "สาย", "bg-amber-500 text-white"],
-                  ["leave", "ลา", "bg-sky-600 text-white"],
-                  ["absent", "ขาด", "bg-rose-600 text-white"],
+                  ["present", "มา", "bg-emerald-500/20 text-emerald-300 border-emerald-500/30"],
+                  ["late", "สาย", "bg-amber-500/20 text-amber-300 border-amber-500/30"],
+                  ["leave", "ลา", "bg-sky-500/20 text-sky-300 border-sky-500/30"],
+                  ["absent", "ขาด", "bg-rose-500/20 text-rose-300 border-rose-500/30"],
                 ] as const as [st, label, activeClass]}
                   {@const active = r.status === st}
                   <button
                     type="button"
                     onclick={() => onmanualStatus(r.member_id, active ? "clear" : st)}
-                    class="rounded-md px-2 py-1 text-[11px] font-semibold transition {active
+                    class="rounded-md border px-2 py-1 text-[11px] font-medium transition {active
                       ? activeClass
-                      : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}"
+                      : 'border-white/[0.06] bg-zinc-900 text-zinc-400 hover:bg-zinc-800 hover:text-zinc-200'}"
                   >
                     {label}
                   </button>

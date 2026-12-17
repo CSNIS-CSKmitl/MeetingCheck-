@@ -53,8 +53,9 @@ export const GET: RequestHandler = async ({ params, url }) => {
         action_items: String(meeting.action_items ?? ""),
         recorder_name: String(meeting.recorder_name ?? ""),
         minutes_updated_at: String(meeting.minutes_updated_at ?? ""),
-        requires_pin: hasPin,
-        pin_code: hidePin ? "" : String(meeting.pin_code ?? ""),
+        requires_pin: false,
+        pin_code: "",
+        otp_code: hidePin ? "" : String(meeting.otp_code ?? ""),
       },
       roster: roster.map((r) => ({
         ...r,

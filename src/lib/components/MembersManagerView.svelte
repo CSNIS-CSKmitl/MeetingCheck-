@@ -238,94 +238,94 @@
   <div class="space-y-6">
     <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
       <div>
-        <h1 class="text-2xl font-bold text-slate-900">จัดการรายชื่อสมาชิก & สถิติการเข้าประชุม</h1>
-        <p class="text-sm text-slate-500">
-          ดูสถิติการมาประชุมรายคน เพิ่ม/แก้ไขข้อมูลสมาชิก และดาวน์โหลดเป็นไฟล์ Excel (CSV)
+        <h1 class="text-xl font-semibold tracking-tight text-zinc-100 sm:text-2xl">สมาชิก & สถิติการเข้าประชุม</h1>
+        <p class="mt-0.5 text-xs text-zinc-400">
+          ดูสถิติการมาประชุมรายคน เพิ่ม/แก้ไขข้อมูลสมาชิก และส่งออกไฟล์ CSV
         </p>
       </div>
 
-      <div class="flex flex-wrap items-center gap-2.5">
+      <div class="flex flex-wrap items-center gap-2">
         <a
           href="/api/export?type=summary"
-          class="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-700"
+          class="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-zinc-900 px-3 py-2 text-xs font-medium text-zinc-200 transition hover:bg-zinc-800"
         >
-          <Download class="h-4 w-4" />
-          Export สถิติรวม (Excel/CSV)
+          <Download class="h-3.5 w-3.5 text-emerald-400" />
+          Export CSV
         </a>
         <button
           type="button"
           onclick={() => (bulkOpen = true)}
-          class="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm font-semibold text-slate-700 shadow-xs transition hover:bg-slate-50"
+          class="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-zinc-900 px-3 py-2 text-xs font-medium text-zinc-200 transition hover:bg-zinc-800"
         >
-          <ListPlus class="h-4 w-4 text-indigo-600" />
+          <ListPlus class="h-3.5 w-3.5 text-zinc-400" />
           นำเข้าหลายคน
         </button>
         <button
           type="button"
           onclick={openAddModal}
-          class="inline-flex items-center gap-1.5 rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700"
+          class="inline-flex items-center gap-1.5 rounded-lg bg-zinc-100 px-3.5 py-2 text-xs font-semibold text-zinc-950 transition hover:bg-white"
         >
-          <UserPlus class="h-4 w-4" />
-          เพิ่มรายชื่อสมาชิก
+          <UserPlus class="h-3.5 w-3.5" />
+          เพิ่มสมาชิก
         </button>
       </div>
     </div>
 
-    <div class="grid grid-cols-2 gap-4 lg:grid-cols-4">
-      <div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+    <div class="grid grid-cols-2 gap-3 lg:grid-cols-4">
+      <div class="rounded-xl border border-white/[0.08] bg-zinc-900/50 p-4">
         <div class="flex items-center justify-between">
-          <span class="text-xs font-semibold text-slate-500">สมาชิกทั้งหมด</span>
-          <Users class="h-4 w-4 text-indigo-600" />
+          <span class="text-xs text-zinc-500">สมาชิกทั้งหมด</span>
+          <Users class="h-4 w-4 text-zinc-500" />
         </div>
-        <p class="mt-2 text-2xl font-bold text-slate-900">
-          {members.length} <span class="text-sm font-normal text-slate-500">คน</span>
+        <p class="mt-2 text-2xl font-semibold tabular-nums text-zinc-100">
+          {members.length} <span class="text-xs font-normal text-zinc-500">คน</span>
         </p>
       </div>
 
-      <div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+      <div class="rounded-xl border border-white/[0.08] bg-zinc-900/50 p-4">
         <div class="flex items-center justify-between">
-          <span class="text-xs font-semibold text-slate-500">การประชุมที่นับสถิติแล้ว</span>
-          <CalendarCheck class="h-4 w-4 text-indigo-600" />
+          <span class="text-xs text-zinc-500">การประชุมที่นับสถิติ</span>
+          <CalendarCheck class="h-4 w-4 text-zinc-500" />
         </div>
-        <p class="mt-2 text-2xl font-bold text-slate-900">
-          {totalMeetings} <span class="text-sm font-normal text-slate-500">ครั้ง</span>
+        <p class="mt-2 text-2xl font-semibold tabular-nums text-zinc-100">
+          {totalMeetings} <span class="text-xs font-normal text-zinc-500">ครั้ง</span>
         </p>
       </div>
 
-      <div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+      <div class="rounded-xl border border-white/[0.08] bg-zinc-900/50 p-4">
         <div class="flex items-center justify-between">
-          <span class="text-xs font-semibold text-slate-500">อัตราเข้าประชุมเฉลี่ย</span>
-          <BarChart3 class="h-4 w-4 text-emerald-600" />
+          <span class="text-xs text-zinc-500">อัตราเข้าประชุมเฉลี่ย</span>
+          <BarChart3 class="h-4 w-4 text-emerald-400/80" />
         </div>
-        <p class="mt-2 text-2xl font-bold text-emerald-700">{overview.avgRate}%</p>
+        <p class="mt-2 text-2xl font-semibold tabular-nums text-emerald-400">{overview.avgRate}%</p>
       </div>
 
-      <div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+      <div class="rounded-xl border border-white/[0.08] bg-zinc-900/50 p-4">
         <div class="flex items-center justify-between">
-          <span class="text-xs font-semibold text-slate-500">เข้าประชุมครบ 100%</span>
-          <Award class="h-4 w-4 text-amber-500" />
+          <span class="text-xs text-zinc-500">เข้าประชุมครบ 100%</span>
+          <Award class="h-4 w-4 text-amber-400/80" />
         </div>
-        <p class="mt-2 text-2xl font-bold text-slate-900">
-          {overview.perfectCount} <span class="text-sm font-normal text-slate-500">คน</span>
+        <p class="mt-2 text-2xl font-semibold tabular-nums text-zinc-100">
+          {overview.perfectCount} <span class="text-xs font-normal text-zinc-500">คน</span>
         </p>
       </div>
     </div>
 
-    <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
-      <div class="mb-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+    <div class="rounded-xl border border-white/[0.08] bg-zinc-900/50 p-5 sm:p-6">
+      <div class="mb-5 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
         <div class="relative">
-          <Search class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+          <Search class="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-zinc-500" />
           <input
             type="text"
             bind:value={search}
             placeholder="ค้นหาชื่อเล่น, ชื่อจริง, รหัส..."
-            class="w-full rounded-xl border border-slate-200 py-2 pl-9 pr-3 text-sm focus:border-indigo-500 focus:outline-none"
+            class="w-full rounded-lg border border-white/10 bg-zinc-950 py-2 pl-9 pr-3 text-xs text-zinc-100 placeholder:text-zinc-600 focus:border-zinc-500 focus:outline-none"
           />
         </div>
 
         <select
           bind:value={deptFilter}
-          class="rounded-xl border border-slate-200 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none"
+          class="rounded-lg border border-white/10 bg-zinc-950 px-3 py-2 text-xs text-zinc-200 focus:border-zinc-500 focus:outline-none"
         >
           <option value="all">ทุกฝ่าย</option>
           {#each departments as d}
@@ -335,7 +335,7 @@
 
         <select
           bind:value={yearFilter}
-          class="rounded-xl border border-slate-200 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none"
+          class="rounded-lg border border-white/10 bg-zinc-950 px-3 py-2 text-xs text-zinc-200 focus:border-zinc-500 focus:outline-none"
         >
           <option value="all">ทุกชั้นปี</option>
           {#each YEAR_OPTIONS as y}
@@ -345,7 +345,7 @@
 
         <select
           bind:value={sortBy}
-          class="rounded-xl border border-slate-200 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none"
+          class="rounded-lg border border-white/10 bg-zinc-950 px-3 py-2 text-xs text-zinc-200 focus:border-zinc-500 focus:outline-none"
         >
           <option value="code">เรียงตามรหัสสมาชิก</option>
           <option value="rate_desc">อัตราเข้าประชุม: มาก → น้อย</option>
@@ -356,7 +356,7 @@
       <div class="overflow-x-auto">
         <table class="w-full min-w-[760px] text-left text-sm">
           <thead>
-            <tr class="border-b border-slate-200 text-xs font-semibold text-slate-500">
+            <tr class="border-b border-white/[0.08] text-[11px] font-medium uppercase tracking-wider text-zinc-500">
               <th class="pb-3 pr-3">รหัส</th>
               <th class="pb-3 px-3">ชื่อเล่น / ชื่อ-นามสกุล</th>
               <th class="pb-3 px-3">ชั้นปี / ฝ่าย</th>
@@ -364,14 +364,14 @@
               <th class="pb-3 px-3 text-center">สาย</th>
               <th class="pb-3 px-3 text-center">ลา</th>
               <th class="pb-3 px-3 text-center">ขาด</th>
-              <th class="pb-3 px-3">อัตราการเข้าประชุม</th>
+              <th class="pb-3 px-3">อัตราเข้าประชุม</th>
               <th class="pb-3 pl-3 text-right">จัดการ</th>
             </tr>
           </thead>
-          <tbody class="divide-y divide-slate-100">
+          <tbody class="divide-y divide-white/[0.05]">
             {#if filteredMembers.length === 0}
               <tr>
-                <td colspan={9} class="py-10 text-center text-sm text-slate-500">
+                <td colspan={9} class="py-10 text-center text-xs text-zinc-500">
                   ไม่พบข้อมูลรายชื่อสมาชิกตามเงื่อนไขที่เลือก
                 </td>
               </tr>
@@ -379,53 +379,53 @@
               {#each filteredMembers as m (m.id)}
                 {@const barColor =
                   m.attendance_rate >= 80
-                    ? "bg-emerald-500"
+                    ? "bg-emerald-400"
                     : m.attendance_rate >= 50
-                      ? "bg-amber-500"
-                      : "bg-rose-500"}
-                <tr class="hover:bg-slate-50/70">
-                  <td class="py-3.5 pr-3">
-                    <span class="rounded-md bg-slate-100 px-2 py-1 font-mono text-xs font-bold text-slate-700">
+                      ? "bg-amber-400"
+                      : "bg-rose-400"}
+                <tr class="transition hover:bg-white/[0.02]">
+                  <td class="py-3 pr-3">
+                    <span class="rounded border border-white/[0.08] bg-zinc-950 px-2 py-0.5 font-mono text-xs text-zinc-400">
                       {m.member_code}
                     </span>
                   </td>
-                  <td class="py-3.5 px-3">
-                    <p class="font-bold text-slate-900">น้อง{m.nickname}</p>
-                    <p class="text-xs text-slate-500">{m.full_name}</p>
+                  <td class="py-3 px-3">
+                    <p class="font-medium text-zinc-100">น้อง{m.nickname}</p>
+                    <p class="text-xs text-zinc-500">{m.full_name}</p>
                   </td>
-                  <td class="py-3.5 px-3 text-xs">
-                    <span class="font-semibold text-slate-800">{m.year_level}</span>
-                    <span class="block text-slate-500">{m.department}</span>
+                  <td class="py-3 px-3 text-xs">
+                    <span class="font-medium text-zinc-300">{m.year_level}</span>
+                    <span class="block text-zinc-500">{m.department}</span>
                   </td>
-                  <td class="py-3.5 px-3 text-center font-bold text-emerald-700">{m.present_count}</td>
-                  <td class="py-3.5 px-3 text-center font-bold text-amber-600">{m.late_count}</td>
-                  <td class="py-3.5 px-3 text-center font-bold text-sky-600">{m.leave_count}</td>
-                  <td class="py-3.5 px-3 text-center font-bold text-rose-600">{m.absent_count}</td>
-                  <td class="py-3.5 px-3">
+                  <td class="py-3 px-3 text-center font-medium tabular-nums text-emerald-400">{m.present_count}</td>
+                  <td class="py-3 px-3 text-center font-medium tabular-nums text-amber-400">{m.late_count}</td>
+                  <td class="py-3 px-3 text-center font-medium tabular-nums text-sky-400">{m.leave_count}</td>
+                  <td class="py-3 px-3 text-center font-medium tabular-nums text-rose-400">{m.absent_count}</td>
+                  <td class="py-3 px-3">
                     <div class="flex items-center gap-2.5">
-                      <div class="h-2 w-24 overflow-hidden rounded-full bg-slate-100">
+                      <div class="h-1.5 w-24 overflow-hidden rounded-full bg-zinc-800">
                         <div class="h-full rounded-full {barColor}" style="width: {m.attendance_rate}%"></div>
                       </div>
-                      <span class="text-xs font-bold text-slate-800">{m.attendance_rate}%</span>
+                      <span class="text-xs font-medium tabular-nums text-zinc-300">{m.attendance_rate}%</span>
                     </div>
                   </td>
-                  <td class="py-3.5 pl-3 text-right">
+                  <td class="py-3 pl-3 text-right">
                     <div class="inline-flex items-center gap-1">
                       <button
                         type="button"
                         onclick={() => openEditModal(m)}
-                        class="rounded-lg p-1.5 text-slate-500 hover:bg-slate-100 hover:text-indigo-600"
+                        class="rounded-lg p-1.5 text-zinc-500 transition hover:bg-zinc-800 hover:text-zinc-100"
                         title="แก้ไขข้อมูลสมาชิก"
                       >
-                        <Edit3 class="h-4 w-4" />
+                        <Edit3 class="h-3.5 w-3.5" />
                       </button>
                       <button
                         type="button"
                         onclick={() => handleDeleteMember(m)}
-                        class="rounded-lg p-1.5 text-slate-500 hover:bg-rose-50 hover:text-rose-600"
+                        class="rounded-lg p-1.5 text-zinc-500 transition hover:bg-rose-500/15 hover:text-rose-400"
                         title="ลบรายชื่อ"
                       >
-                        <Trash2 class="h-4 w-4" />
+                        <Trash2 class="h-3.5 w-3.5" />
                       </button>
                     </div>
                   </td>
@@ -438,26 +438,26 @@
     </div>
 
     {#if modalOpen}
-      <div class="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4 backdrop-blur-sm">
-        <div class="w-full max-w-md rounded-2xl bg-white p-6 shadow-xl">
-          <div class="mb-4 flex items-center justify-between border-b border-slate-100 pb-3">
-            <h2 class="text-lg font-bold text-slate-900">
+      <div class="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm">
+        <div class="w-full max-w-md rounded-xl border border-white/10 bg-[#121215] p-6 shadow-2xl">
+          <div class="mb-4 flex items-center justify-between border-b border-white/[0.08] pb-3">
+            <h2 class="text-base font-semibold text-zinc-100">
               {editingMember ? "แก้ไขข้อมูลสมาชิก" : "เพิ่มรายชื่อสมาชิกใหม่"}
             </h2>
             <button
               type="button"
               onclick={() => (modalOpen = false)}
-              class="rounded-lg p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-700"
+              class="rounded-lg p-1 text-zinc-500 hover:bg-zinc-800 hover:text-zinc-200"
             >
-              <X class="h-5 w-5" />
+              <X class="h-4 w-4" />
             </button>
           </div>
 
           <form onsubmit={handleSaveMember} class="space-y-4 text-sm">
             <div class="grid grid-cols-2 gap-3">
               <div>
-                <label for="mem-nick" class="mb-1 block font-semibold text-slate-800">
-                  ชื่อเล่น <span class="text-rose-500">*</span>
+                <label for="mem-nick" class="mb-1.5 block text-xs font-medium text-zinc-300">
+                  ชื่อเล่น <span class="text-rose-400">*</span>
                 </label>
                 <input
                   id="mem-nick"
@@ -465,11 +465,11 @@
                   required
                   bind:value={formNickname}
                   placeholder="เช่น ภูมิ"
-                  class="w-full rounded-xl border border-slate-300 px-3.5 py-2 focus:border-indigo-500 focus:outline-none"
+                  class="w-full rounded-lg border border-white/10 bg-zinc-950 px-3 py-2 text-sm text-zinc-100 placeholder:text-zinc-600 focus:border-zinc-500 focus:outline-none"
                 />
               </div>
               <div>
-                <label for="mem-code" class="mb-1 block font-semibold text-slate-800">
+                <label for="mem-code" class="mb-1.5 block text-xs font-medium text-zinc-300">
                   รหัสสมาชิก
                 </label>
                 <input
@@ -477,14 +477,14 @@
                   type="text"
                   bind:value={formCode}
                   placeholder="เว้นว่างเพื่อสร้างอัตโนมัติ"
-                  class="w-full rounded-xl border border-slate-300 px-3.5 py-2 focus:border-indigo-500 focus:outline-none"
+                  class="w-full rounded-lg border border-white/10 bg-zinc-950 px-3 py-2 text-sm text-zinc-100 placeholder:text-zinc-600 focus:border-zinc-500 focus:outline-none"
                 />
               </div>
             </div>
 
             <div>
-              <label for="mem-full" class="mb-1 block font-semibold text-slate-800">
-                ชื่อ-นามสกุล <span class="text-rose-500">*</span>
+              <label for="mem-full" class="mb-1.5 block text-xs font-medium text-zinc-300">
+                ชื่อ-นามสกุล <span class="text-rose-400">*</span>
               </label>
               <input
                 id="mem-full"
@@ -492,17 +492,17 @@
                 required
                 bind:value={formFullName}
                 placeholder="เช่น กิตติภพ วัฒนากุล"
-                class="w-full rounded-xl border border-slate-300 px-3.5 py-2 focus:border-indigo-500 focus:outline-none"
+                class="w-full rounded-lg border border-white/10 bg-zinc-950 px-3 py-2 text-sm text-zinc-100 placeholder:text-zinc-600 focus:border-zinc-500 focus:outline-none"
               />
             </div>
 
             <div class="grid grid-cols-2 gap-3">
               <div>
-                <label for="mem-year" class="mb-1 block font-semibold text-slate-800">ชั้นปี</label>
+                <label for="mem-year" class="mb-1.5 block text-xs font-medium text-zinc-300">ชั้นปี</label>
                 <select
                   id="mem-year"
                   bind:value={formYear}
-                  class="w-full rounded-xl border border-slate-300 px-3 py-2 focus:border-indigo-500 focus:outline-none"
+                  class="w-full rounded-lg border border-white/10 bg-zinc-950 px-3 py-2 text-sm text-zinc-100 focus:border-zinc-500 focus:outline-none"
                 >
                   {#each YEAR_OPTIONS as y}
                     <option value={y}>{y}</option>
@@ -510,14 +510,14 @@
                 </select>
               </div>
               <div>
-                <label for="mem-dept" class="mb-1 block font-semibold text-slate-800">ฝ่าย / กลุ่ม</label>
+                <label for="mem-dept" class="mb-1.5 block text-xs font-medium text-zinc-300">ฝ่าย / กลุ่ม</label>
                 <input
                   id="mem-dept"
                   type="text"
                   list="department-options"
                   bind:value={formDept}
                   placeholder="เลือกหรือพิมพ์ชื่อฝ่าย"
-                  class="w-full rounded-xl border border-slate-300 px-3.5 py-2 focus:border-indigo-500 focus:outline-none"
+                  class="w-full rounded-lg border border-white/10 bg-zinc-950 px-3 py-2 text-sm text-zinc-100 placeholder:text-zinc-600 focus:border-zinc-500 focus:outline-none"
                 />
                 <datalist id="department-options">
                   {#each departments as d}
@@ -528,21 +528,21 @@
             </div>
 
             {#if formError}
-              <p class="rounded-xl bg-rose-50 p-3 text-xs font-medium text-rose-600">{formError}</p>
+              <p class="rounded-lg border border-rose-500/20 bg-rose-500/10 p-3 text-xs text-rose-300">{formError}</p>
             {/if}
 
-            <div class="flex justify-end gap-2 border-t border-slate-100 pt-4">
+            <div class="flex justify-end gap-2 border-t border-white/[0.08] pt-4">
               <button
                 type="button"
                 onclick={() => (modalOpen = false)}
-                class="rounded-xl px-4 py-2 font-semibold text-slate-600 hover:bg-slate-100"
+                class="rounded-lg px-3.5 py-2 text-xs font-medium text-zinc-400 hover:bg-zinc-800 hover:text-zinc-200"
               >
                 ยกเลิก
               </button>
               <button
                 type="submit"
                 disabled={saving}
-                class="rounded-xl bg-indigo-600 px-5 py-2 font-semibold text-white shadow-sm hover:bg-indigo-700 disabled:opacity-60"
+                class="rounded-lg bg-zinc-100 px-4 py-2 text-xs font-semibold text-zinc-950 transition hover:bg-white disabled:opacity-50"
               >
                 {saving ? "กำลังบันทึก..." : "บันทึกข้อมูล"}
               </button>
@@ -553,44 +553,44 @@
     {/if}
 
     {#if bulkOpen}
-      <div class="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4 backdrop-blur-sm">
-        <div class="w-full max-w-lg rounded-2xl bg-white p-6 shadow-xl">
-          <div class="mb-3 flex items-center justify-between border-b border-slate-100 pb-3">
-            <h2 class="text-lg font-bold text-slate-900">นำเข้ารายชื่อสมาชิกหลายคนพร้อมกัน</h2>
+      <div class="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm">
+        <div class="w-full max-w-lg rounded-xl border border-white/10 bg-[#121215] p-6 shadow-2xl">
+          <div class="mb-3 flex items-center justify-between border-b border-white/[0.08] pb-3">
+            <h2 class="text-base font-semibold text-zinc-100">นำเข้ารายชื่อสมาชิกหลายคน</h2>
             <button
               type="button"
               onclick={() => (bulkOpen = false)}
-              class="rounded-lg p-1 text-slate-400 hover:bg-slate-100"
+              class="rounded-lg p-1 text-zinc-500 hover:bg-zinc-800 hover:text-zinc-200"
             >
-              <X class="h-5 w-5" />
+              <X class="h-4 w-4" />
             </button>
           </div>
 
           <form onsubmit={handleBulkImport} class="space-y-4 text-sm">
-            <p class="text-xs leading-relaxed text-slate-600">
-              วางรายชื่อบรรทัดละ 1 คน คั่นด้วยเครื่องหมายจุลภาค (<code class="rounded bg-slate-100 px-1">,</code>)
-              ตามลำดับ: <span class="font-semibold text-slate-900">ชื่อ-นามสกุล, ชื่อเล่น, ชั้นปี, ฝ่าย</span>
+            <p class="text-xs leading-relaxed text-zinc-400">
+              วางรายชื่อบรรทัดละ 1 คน คั่นด้วยเครื่องหมายจุลภาค (<code class="rounded bg-zinc-800 px-1 text-zinc-300">,</code>)
+              ตามลำดับ: <span class="font-medium text-zinc-200">ชื่อ-นามสกุล, ชื่อเล่น, ชั้นปี, ฝ่าย</span>
             </p>
             <textarea
               rows={7}
               required
               bind:value={bulkText}
               placeholder={"ตัวอย่าง:\nธนกฤต สุขสันต์, กฤต, ปี 1, ฝ่ายกิจกรรม\nกมลชนก ใจดี, แก้ม, ปี 1, ฝ่ายสวัสดิการ"}
-              class="w-full rounded-xl border border-slate-300 p-3 font-sans text-sm focus:border-indigo-500 focus:outline-none"
+              class="w-full rounded-lg border border-white/10 bg-zinc-950 p-3 text-sm text-zinc-100 placeholder:text-zinc-600 focus:border-zinc-500 focus:outline-none"
             ></textarea>
 
-            <div class="flex justify-end gap-2 border-t border-slate-100 pt-3">
+            <div class="flex justify-end gap-2 border-t border-white/[0.08] pt-3">
               <button
                 type="button"
                 onclick={() => (bulkOpen = false)}
-                class="rounded-xl px-4 py-2 font-semibold text-slate-600 hover:bg-slate-100"
+                class="rounded-lg px-3.5 py-2 text-xs font-medium text-zinc-400 hover:bg-zinc-800 hover:text-zinc-200"
               >
                 ยกเลิก
               </button>
               <button
                 type="submit"
                 disabled={bulkSaving}
-                class="rounded-xl bg-indigo-600 px-5 py-2 font-semibold text-white shadow-sm hover:bg-indigo-700 disabled:opacity-60"
+                class="rounded-lg bg-zinc-100 px-4 py-2 text-xs font-semibold text-zinc-950 transition hover:bg-white disabled:opacity-50"
               >
                 {bulkSaving ? "กำลังนำเข้า..." : "นำเข้ารายชื่อ"}
               </button>

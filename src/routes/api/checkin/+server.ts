@@ -26,7 +26,7 @@ export const POST: RequestHandler = async ({ request }) => {
     const meetingId = Number(body.meeting_id);
     const memberId = body.member_id ? Number(body.member_id) : null;
     const memberCodeInput = String(body.member_code ?? "").trim().toUpperCase();
-    const pinInput = String(body.pin_code ?? "").trim();
+    const otpInput = String(body.otp_code ?? body.pin_code ?? "").trim();
     const mode = body.mode === "leave" ? "leave" : "attend";
     const note = String(body.note ?? "").trim();
 
@@ -46,20 +46,25 @@ export const POST: RequestHandler = async ({ request }) => {
       );
     }
 
-    const requiredPin = String(meeting.pin_code ?? "").trim();
-    const activeOtp = String(meeting.otp_code ?? "").trim();
-    const otpExpiresAt = String(meeting.otp_expires_at ?? "").trim();
-    const isOtpValid =
-      Boolean(activeOtp) &&
-      pinInput === activeOtp &&
-      (!otpExpiresAt || new Date(otpExpiresAt).getTime() > Date.now());
+    if (mode === "attend") {
+      const activeOtp = String(meeting.otp_code ?? "").trim();
+      const otpExpiresAt = String(meeting.otp_expires_at ?? "").trim();
+      const isOtpExpired = Boolean(otpExpiresAt) && new Date(otpExpiresAt).getTime() <= Date.now();
 
-    if (requiredPin && pinInput !== requiredPin && !isOtpValid) {
-      logWarn("API:POST /api/checkin", `Wrong PIN/OTP attempt for meeting #${meetingId}`);
-      return json(
-        { error: "รหัส PIN หรือ OTP ไม่ถูกต้อง/หมดอายุ กรุณาสอบถามรหัสจากประธาน" },
-        { status: 401 }
-      );
+      if (!activeOtp) {
+        return json(
+          { error: "ยังไม่ได้สร้างรหัส OTP สำหรับการประชุมนี้ กรุณาแจ้งประธานกดเจน OTP" },
+          { status: 401 }
+        );
+      }
+
+      if (otpInput !== activeOtp || isOtpExpired) {
+        logWarn("API:POST /api/checkin", `Wrong/expired OTP attempt for meeting #${meetingId}`);
+        return json(
+          { error: "รหัส OTP ไม่ถูกต้องหรือหมดอายุ กรุณาสอบถามรหัส OTP จากประธาน" },
+          { status: 401 }
+        );
+      }
     }
 
     let member: Record<string, unknown> | undefined;

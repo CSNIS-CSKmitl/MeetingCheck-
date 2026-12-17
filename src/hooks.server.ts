@@ -1,7 +1,7 @@
 import type { Handle } from "@sveltejs/kit";
 import { env } from "$env/dynamic/private";
 import { logWarn } from "$lib/logger";
-import type { AuthUser, PortalRole } from "$types";
+import type { PortalRole } from "$types";
 
 function getPbUrl(): string {
   return env.POCKETBASE_URL || process.env.POCKETBASE_URL || "http://127.0.0.1:8090";
@@ -61,20 +61,7 @@ export const handle: Handle = async ({ event, resolve }) => {
         }
       }
     } catch (err) {
-      logWarn("hooks.server", "PocketBase auth-refresh failed, falling back to local session", err);
-    }
-  }
-
-  // 2. Fallback: Local role session cookie (mc_role_session)
-  const localSession = event.cookies.get("mc_role_session");
-  if (localSession) {
-    try {
-      const parsed = JSON.parse(localSession) as AuthUser;
-      if (parsed && parsed.role) {
-        event.locals.user = parsed;
-      }
-    } catch (err) {
-      logWarn("hooks.server", "Invalid mc_role_session cookie", err);
+      logWarn("hooks.server", "PocketBase auth-refresh failed", err);
     }
   }
 

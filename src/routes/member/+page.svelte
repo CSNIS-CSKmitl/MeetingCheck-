@@ -2,7 +2,6 @@
   import { onMount } from "svelte";
   import { page } from "$app/state";
   import { goto } from "$app/navigation";
-  import { Sparkles } from "lucide-svelte";
   import SkeletonLoader from "$lib/components/SkeletonLoader.svelte";
   import LazySection from "$lib/components/LazySection.svelte";
   import CheckinFormCard from "$lib/components/member/CheckinFormCard.svelte";
@@ -148,38 +147,34 @@
   <SkeletonLoader variant="dashboard" />
 {:else}
   <div class="space-y-6">
-    <div class="rounded-2xl bg-gradient-to-r from-emerald-600 via-teal-600 to-cyan-700 p-6 text-white shadow-md sm:p-8">
+    <div class="rounded-xl border border-white/[0.08] bg-zinc-900/50 p-5 sm:p-6">
       <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <div class="mb-2 inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-xs font-medium text-emerald-50">
-            <Sparkles class="h-3.5 w-3.5" />
-            หน้าต่างสำหรับสมาชิก (Member Portal)
-          </div>
-          <h1 class="text-2xl font-bold sm:text-3xl">เช็คชื่อเข้าร่วมประชุม</h1>
+          <h1 class="text-xl font-semibold tracking-tight text-zinc-100 sm:text-2xl">เช็คชื่อเข้าร่วมประชุม</h1>
           {#if currentUser}
-            <p class="mt-1 text-sm font-medium text-emerald-100">
-              สวัสดีคุณ <strong>{currentUser.name}</strong> ({currentUser.email}) — ระบบเลือกชื่อของคุณให้อัตโนมัติแล้ว
+            <p class="mt-1 text-xs text-zinc-400">
+              สวัสดีคุณ <span class="font-medium text-zinc-200">{currentUser.name}</span> ({currentUser.email}){#if matchedMemberId} — ระบบเลือกชื่อของคุณให้อัตโนมัติแล้ว{/if}
             </p>
           {:else}
-            <p class="mt-1 text-sm text-emerald-50/90">
-              เลือกชื่อของตัวเอง กรอกรหัส PIN จากประธาน หรือกดดูบันทึกการประชุมย้อนหลังได้จากแถบด้านบน
+            <p class="mt-1 text-xs text-zinc-400">
+              เลือกชื่อของตัวเอง กรอกรหัส OTP จากประธาน หรือกดดูบันทึกการประชุมย้อนหลังได้จากแถบด้านบน
             </p>
           {/if}
         </div>
 
         {#if meetings.length > 0}
           <div class="min-w-[250px]">
-            <label for="member-meeting-select" class="mb-1 block text-xs font-medium text-emerald-100">
+            <label for="member-meeting-select" class="mb-1.5 block text-[11px] font-medium text-zinc-400">
               เลือกรอบการประชุม
             </label>
             <select
               id="member-meeting-select"
               bind:value={selectedMeetingId}
-              class="w-full rounded-xl border border-white/25 bg-white/15 px-3.5 py-2.5 text-sm font-medium text-white backdrop-blur focus:border-white focus:outline-none"
+              class="w-full rounded-lg border border-white/10 bg-zinc-950 px-3 py-2 text-xs font-medium text-zinc-100 focus:border-zinc-500 focus:outline-none"
             >
               {#each meetings as m (m.id)}
-                <option value={m.id} class="text-slate-900">
-                  {m.is_checkin_open ? "🟢 [เปิดเช็คชื่อ] " : "⚪ "}
+                <option value={m.id} class="bg-zinc-950 text-zinc-100">
+                  {m.is_checkin_open ? "● [เปิด] " : "○ "}
                   {formatThaiDateShort(m.meeting_date)} — {m.title}
                 </option>
               {/each}
@@ -190,7 +185,7 @@
     </div>
 
     {#if !selectedMeeting}
-      <div class="rounded-2xl border border-slate-200 bg-white p-10 text-center text-slate-500">
+      <div class="rounded-xl border border-dashed border-white/10 bg-zinc-900/30 p-10 text-center text-xs text-zinc-500">
         ยังไม่มีรายการประชุมในระบบ
       </div>
     {:else}
