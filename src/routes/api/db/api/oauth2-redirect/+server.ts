@@ -16,11 +16,14 @@ export const GET: RequestHandler = async ({ url, cookies }) => {
       error: errorParam,
       hasCode: Boolean(code),
     });
-    throw redirect(302, "/login?error=iam_failed");
+    throw redirect(302, "/?error=iam_failed");
   }
 
   const pbUrl = getPbUrl();
-  const redirectUrl = `${url.origin}/api/db/api/oauth2-redirect`;
+  const publicOrigin = env.ORIGIN || process.env.ORIGIN || url.origin;
+  const redirectUrl = `${publicOrigin}/api/db/api/oauth2-redirect`;
+  const codeVerifier = cookies.get("pb_oauth_verifier") ?? "";
+  cookies.delete("pb_oauth_verifier", { path: "/" });
 
   let targetPath = "/member";
 
@@ -33,7 +36,7 @@ export const GET: RequestHandler = async ({ url, cookies }) => {
         body: JSON.stringify({
           provider: "oidc",
           code,
-          codeVerifier: "",
+          codeVerifier,
           redirectUrl,
         }),
       }
@@ -42,7 +45,7 @@ export const GET: RequestHandler = async ({ url, cookies }) => {
     if (!res.ok) {
       const errText = await res.text();
       logError("OIDC:Callback", `PocketBase auth-with-oauth2 failed (${res.status})`, errText);
-      throw redirect(302, "/login?error=pb_oauth_failed");
+      throw redirect(302, "/?error=pb_oauth_failed");
     }
 
     const data = (await res.json()) as {
@@ -94,7 +97,7 @@ export const GET: RequestHandler = async ({ url, cookies }) => {
       throw err;
     }
     logError("OIDC:Callback", "Unexpected error during OIDC callback", err);
-    throw redirect(302, "/login?error=unexpected");
+    throw redirect(302, "/?error=unexpected");
   }
 
   throw redirect(302, targetPath);

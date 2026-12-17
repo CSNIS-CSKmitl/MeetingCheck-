@@ -1,10 +1,24 @@
 <script lang="ts">
+  import { page } from "$app/state";
   import { AlertCircle, KeyRound, LogIn } from "lucide-svelte";
   import { toast } from "$lib/stores/toast";
   import { logError } from "$lib/logger";
 
+  const ERROR_MESSAGES: Record<string, string> = {
+    iam_failed: "KMITL IAM ส่งค่ากลับไม่สำเร็จ หรือยกเลิกการเข้าสู่ระบบ",
+    pb_oauth_failed: "ไม่สามารถยืนยันตัวตนกับ PocketBase OIDC ได้ (ตรวจสอบ codeVerifier / Redirect URI)",
+    unexpected: "เกิดข้อผิดพลาดระหว่างเข้าสู่ระบบผ่าน IAM",
+  };
+
   let oauthLoading = $state(false);
   let errorMsg = $state("");
+
+  $effect(() => {
+    const errCode = page.url.searchParams.get("error");
+    if (errCode && !errorMsg) {
+      errorMsg = ERROR_MESSAGES[errCode] ?? `เข้าสู่ระบบไม่สำเร็จ (${errCode})`;
+    }
+  });
 
   async function handleOidcLogin() {
     oauthLoading = true;
@@ -20,6 +34,9 @@
       );
       if (!oidcProvider?.authURL) {
         throw new Error("ยังไม่ได้ตั้งค่า OIDC Provider (KMITL IAM) ใน PocketBase");
+      }
+      if (oidcProvider.codeVerifier) {
+        document.cookie = `pb_oauth_verifier=${encodeURIComponent(oidcProvider.codeVerifier)}; path=/; max-age=300; SameSite=Lax`;
       }
       const redirectUri = `${window.location.origin}/api/db/api/oauth2-redirect`;
       window.location.href = `${oidcProvider.authURL}${encodeURIComponent(redirectUri)}`;
