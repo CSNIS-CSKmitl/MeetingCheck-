@@ -2,7 +2,7 @@ name: Deploy MeetingCheck
 
 on:
   push:
-    branches: [main]
+    branches: [main, master]
   workflow_dispatch:
 
 permissions:
@@ -15,7 +15,7 @@ concurrency:
 jobs:
   check:
     name: Check
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master'
     environment: env
     runs-on: [self-hosted, linux]
     timeout-minutes: 20
@@ -52,7 +52,7 @@ jobs:
   build:
     name: Build
     needs: check
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master'
     environment: env
     runs-on: [self-hosted, linux]
     timeout-minutes: 20
@@ -110,7 +110,7 @@ jobs:
   deploy:
     name: Deploy
     needs: build
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master'
     environment: env
     runs-on: [self-hosted, linux]
     timeout-minutes: 20
@@ -294,7 +294,7 @@ jobs:
   verify:
     name: Verify
     needs: deploy
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master'
     environment: env
     runs-on: [self-hosted, linux]
     timeout-minutes: 20
