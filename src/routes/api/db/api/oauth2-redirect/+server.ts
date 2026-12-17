@@ -7,7 +7,7 @@ function getPbUrl(): string {
   return env.POCKETBASE_URL || process.env.POCKETBASE_URL || "http://127.0.0.1:8090";
 }
 
-export const GET: RequestHandler = async ({ url, cookies }) => {
+export const GET: RequestHandler = async ({ url, cookies, request }) => {
   const code = url.searchParams.get("code");
   const errorParam = url.searchParams.get("error");
 
@@ -20,7 +20,16 @@ export const GET: RequestHandler = async ({ url, cookies }) => {
   }
 
   const pbUrl = getPbUrl();
-  const publicOrigin = env.ORIGIN || process.env.ORIGIN || url.origin;
+  const forwardedProto = request.headers.get("x-forwarded-proto")?.split(",")[0]?.trim();
+  const forwardedHost = (
+    request.headers.get("x-forwarded-host") || request.headers.get("host")
+  )
+    ?.split(",")[0]
+    ?.trim();
+  const inferredOrigin = forwardedHost
+    ? `${forwardedProto || (forwardedHost.startsWith("localhost") || forwardedHost.startsWith("127.0.0.1") ? "http" : "https")}://${forwardedHost}`
+    : url.origin;
+  const publicOrigin = (env.ORIGIN || process.env.ORIGIN || inferredOrigin).replace(/\/+$/, "");
   const redirectUrl = `${publicOrigin}/api/db/api/oauth2-redirect`;
   const codeVerifier = cookies.get("pb_oauth_verifier") ?? "";
   cookies.delete("pb_oauth_verifier", { path: "/" });
@@ -44,7 +53,11 @@ export const GET: RequestHandler = async ({ url, cookies }) => {
 
     if (!res.ok) {
       const errText = await res.text();
-      logError("OIDC:Callback", `PocketBase auth-with-oauth2 failed (${res.status})`, errText);
+      logError("OIDC:Callback", `PocketBase auth-with-oauth2 failed (${res.status})`, {
+        redirectUrl,
+        hasCodeVerifier: Boolean(codeVerifier),
+        errText,
+      });
       throw redirect(302, "/?error=pb_oauth_failed");
     }
 
