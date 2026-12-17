@@ -7,7 +7,7 @@ function getPbUrl(): string {
   return env.POCKETBASE_URL || process.env.POCKETBASE_URL || "http://127.0.0.1:8090";
 }
 
-function parseRoleFromPbRecord(record: Record<string, unknown>): PortalRole {
+function parseRoleFromPbRecord(record: Record<string, unknown>): PortalRole | null {
   const expand = record.expand as Record<string, unknown> | undefined;
   const rawExpand = expand?.user_type;
   const expandedTypes: string[] = Array.isArray(rawExpand)
@@ -26,7 +26,10 @@ function parseRoleFromPbRecord(record: Record<string, unknown>): PortalRole {
   if (allValues.some((v) => v === "head_csnis")) {
     return "president";
   }
-  return "member";
+  if (allValues.some((v) => v === "csnis_member")) {
+    return "member";
+  }
+  return null;
 }
 
 export const handle: Handle = async ({ event, resolve }) => {
@@ -48,15 +51,19 @@ export const handle: Handle = async ({ event, resolve }) => {
           const data = (await res.json()) as { token?: string; record?: Record<string, unknown> };
           const rec = data.record ?? parsed.record ?? {};
           const role = parseRoleFromPbRecord(rec);
-          event.locals.user = {
-            id: String(rec.id ?? ""),
-            email: String(rec.email ?? ""),
-            name: String(rec.name ?? rec.username ?? ""),
-            username: String(rec.username ?? ""),
-            role,
-            roles: [role],
-            isPresident: role === "president",
-          };
+          if (role) {
+            event.locals.user = {
+              id: String(rec.id ?? ""),
+              email: String(rec.email ?? ""),
+              name: String(rec.name ?? rec.username ?? ""),
+              username: String(rec.username ?? ""),
+              role,
+              roles: [role],
+              isPresident: role === "president",
+            };
+          } else {
+            event.cookies.delete("pb_auth", { path: "/" });
+          }
           return resolve(event);
         }
       }

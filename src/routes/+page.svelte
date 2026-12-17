@@ -7,6 +7,7 @@
   const ERROR_MESSAGES: Record<string, string> = {
     iam_failed: "KMITL IAM ส่งค่ากลับไม่สำเร็จ หรือยกเลิกการเข้าสู่ระบบ",
     pb_oauth_failed: "ไม่สามารถยืนยันตัวตนกับ PocketBase OIDC ได้ (ตรวจสอบ codeVerifier / Redirect URI)",
+    unauthorized_role: "บัญชีนี้ไม่มีสิทธิ์เข้าใช้งาน (อนุญาตเฉพาะ head_Csnis และ Csnis_member เท่านั้น)",
     unexpected: "เกิดข้อผิดพลาดระหว่างเข้าสู่ระบบผ่าน IAM",
   };
 

@@ -1,7 +1,7 @@
 import { redirect } from "@sveltejs/kit";
 import type { RequestHandler } from "./$types";
 import { env } from "$env/dynamic/private";
-import { logError, logInfo } from "$lib/logger";
+import { logError, logInfo, logWarn } from "$lib/logger";
 
 function getPbUrl(): string {
   return env.POCKETBASE_URL || process.env.POCKETBASE_URL || "http://127.0.0.1:8090";
@@ -94,9 +94,19 @@ export const GET: RequestHandler = async ({ url, cookies, request }) => {
 
     const allValues = [...expandedTypes, ...fieldIds];
 
-    if (
-      allValues.some((v) => ["head_csnis", "president", "admin"].includes(v))
-    ) {
+    const isPresident = allValues.some((v) => ["head_csnis", "president", "admin"].includes(v));
+    const isMember = allValues.some((v) => v === "csnis_member");
+
+    if (!isPresident && !isMember) {
+      cookies.delete("pb_auth", { path: "/" });
+      logWarn("OIDC:Callback", "Unauthorized user_type attempted login", {
+        userId: data.record.id,
+        allValues,
+      });
+      throw redirect(302, "/?error=unauthorized_role");
+    }
+
+    if (isPresident) {
       targetPath = "/president";
     }
 
